@@ -1,0 +1,108 @@
+:root{
+  --bg0:#0b1220;
+  --bg1:#0f1b33;
+  --card:rgba(255,255,255,.08);
+  --stroke:rgba(255,255,255,.14);
+  --text:rgba(255,255,255,.92);
+  --muted:rgba(255,255,255,.72);
+  --muted2:rgba(255,255,255,.55);
+  --accent:#7c3aed;
+  --accent2:#06b6d4;
+}
+
+/* Background */
+.page-bg{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 420px at 20% -10%, rgba(124,58,237,.45), transparent 55%),
+    radial-gradient(740px 360px at 100% 10%, rgba(6,182,212,.35), transparent 50%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+}
+
+/* Card */
+.invite-card{
+  position:relative;
+  border-radius:24px;
+  background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+  border:1px solid var(--stroke);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.12);
+  overflow:hidden;
+}
+
+.invite-card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background:
+    radial-gradient(600px 200px at 15% 0%, rgba(124,58,237,.35), transparent 55%),
+    radial-gradient(500px 220px at 90% 10%, rgba(6,182,212,.28), transparent 60%);
+  filter:saturate(120%);
+  z-index:0;
+}
+
+.invite-card > *{ position:relative; z-index:1; }
+
+/* Typography helpers */
+.kicker{
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-weight:700;
+}
+
+.name-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+}
+
+/* Section blocks */
+.section-card{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:18px;
+  padding:14px;
+}
+
+/* Buttons */
+.cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  border-radius:14px;
+  padding:12px 14px;
+  font-weight:700;
+  border:1px solid rgba(255,255,255,.16);
+  transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  user-select:none;
+}
+
+.cta-primary{
+  background:linear-gradient(135deg, rgba(124,58,237,.95), rgba(6,182,212,.75));
+  color:white;
+}
+
+.cta-ghost{
+  background:rgba(255,255,255,.06);
+  color:rgba(255,255,255,.92);
+}
+
+.cta:hover{ transform:translateY(-1px); border-color:rgba(255,255,255,.28); }
+
+/* Simple animation */
+@keyframes floatIn{
+  from{ transform:translateY(8px); opacity:.0; }
+  to{ transform:translateY(0); opacity:1; }
+}
+
+.animate-in{ animation:floatIn .6s ease both; }
+
+/* Make links look nice */
+.cta, .cta:visited{ text-decoration:none; }
+
